@@ -1,0 +1,242 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Tracks each employee holiday assignment linked to a Holiday Management Calendar and ERPNext Holiday List.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "calendar",
+  "holiday_row_uid",
+  "holiday_name",
+  "holiday_date",
+  "holiday_type",
+  "duration",
+  "column_break_ar1",
+  "employee",
+  "employee_name",
+  "company",
+  "branch",
+  "department",
+  "sync_section",
+  "erpnext_holiday_list",
+  "erpnext_holiday_list_assignment",
+  "status",
+  "column_break_ar2",
+  "effective_from",
+  "effective_to",
+  "source"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HMAS-.YYYY.-.#####",
+   "default": "HMAS-.YYYY.-.#####",
+   "hidden": 1
+  },
+  {
+   "fieldname": "calendar",
+   "fieldtype": "Link",
+   "label": "Holiday Calendar",
+   "options": "Holiday Management Calendar",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "holiday_row_uid",
+   "fieldtype": "Data",
+   "label": "Holiday Row UID",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "holiday_name",
+   "fieldtype": "Data",
+   "label": "Holiday Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "holiday_date",
+   "fieldtype": "Date",
+   "label": "Holiday Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "holiday_type",
+   "fieldtype": "Link",
+   "label": "Holiday Type",
+   "options": "Holiday Type",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Select",
+   "label": "Duration",
+   "options": "Full-day\nHalf-day",
+   "default": "Full-day"
+  },
+  {
+   "fieldname": "column_break_ar1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "sync_section",
+   "fieldtype": "Section Break",
+   "label": "ERPNext Link & Status"
+  },
+  {
+   "fieldname": "erpnext_holiday_list",
+   "fieldtype": "Link",
+   "label": "ERPNext Holiday List",
+   "options": "Holiday List",
+   "read_only": 1
+  },
+  {
+   "fieldname": "erpnext_holiday_list_assignment",
+   "fieldtype": "Link",
+   "label": "Holiday List Assignment",
+   "options": "Holiday List Assignment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nRemoved\nHistorical",
+   "default": "Active",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_ar2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "effective_to",
+   "fieldtype": "Date",
+   "label": "Effective To"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Calendar Approval\nManual Exception\nEmployee Sync\nApproved Calendar Edit",
+   "default": "Calendar Approval"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Holiday Management",
+ "name": "Holiday Assignment Record",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee,employee_name,holiday_name,holiday_date,calendar",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "holiday_name",
+ "track_changes": 0
+}

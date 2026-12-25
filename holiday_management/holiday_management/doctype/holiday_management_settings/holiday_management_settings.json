@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Configuration for Holiday Priority, notifications, role permissions, and import limits.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "precedence_section",
+  "precedence_note",
+  "precedence_configured",
+  "precedence_order",
+  "column_break_prec",
+  "first_priority",
+  "second_priority",
+  "third_priority",
+  "notifications_section",
+  "default_notify_employees",
+  "default_notify_hr",
+  "column_break_notif",
+  "default_send_in_app",
+  "default_send_email",
+  "other_section",
+  "large_import_threshold",
+  "column_break_other",
+  "enable_backdated_transfers",
+  "permissions_section",
+  "role_permissions"
+ ],
+ "fields": [
+  {
+   "fieldname": "precedence_section",
+   "fieldtype": "Section Break",
+   "label": "Holiday Priority"
+  },
+  {
+   "fieldname": "precedence_note",
+   "fieldtype": "HTML",
+   "label": "Priority Notice",
+   "options": "<p class='text-muted'>Default rule: Most Specific Match (Company + Branch + Department, then Company + Branch or Company + Department, then Company only). Equal-specificity clashes stop with a clear configuration error.</p>"
+  },
+  {
+   "fieldname": "precedence_configured",
+   "fieldtype": "Check",
+   "label": "Holiday Priority Configured",
+   "default": "1"
+  },
+  {
+   "fieldname": "precedence_order",
+   "fieldtype": "Select",
+   "label": "Priority Order (Highest First)",
+   "options": "\nMost Specific Match\nDepartment > Branch > Company\nBranch > Department > Company\nCompany > Branch > Department\nCustom",
+   "default": "Most Specific Match",
+   "depends_on": "eval:doc.precedence_configured"
+  },
+  {
+   "fieldname": "column_break_prec",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_priority",
+   "fieldtype": "Select",
+   "label": "1st Priority",
+   "options": "\nDepartment\nBranch\nCompany",
+   "depends_on": "eval:doc.precedence_configured && doc.precedence_order=='Custom'"
+  },
+  {
+   "fieldname": "second_priority",
+   "fieldtype": "Select",
+   "label": "2nd Priority",
+   "options": "\nDepartment\nBranch\nCompany",
+   "depends_on": "eval:doc.precedence_configured && doc.precedence_order=='Custom'"
+  },
+  {
+   "fieldname": "third_priority",
+   "fieldtype": "Select",
+   "label": "3rd Priority",
+   "options": "\nDepartment\nBranch\nCompany",
+   "depends_on": "eval:doc.precedence_configured && doc.precedence_order=='Custom'"
+  },
+  {
+   "fieldname": "notifications_section",
+   "fieldtype": "Section Break",
+   "label": "Notification Defaults"
+  },
+  {
+   "fieldname": "default_notify_employees",
+   "fieldtype": "Check",
+   "label": "Notify affected employees by default",
+   "default": "0"
+  },
+  {
+   "fieldname": "default_notify_hr",
+   "fieldtype": "Check",
+   "label": "Notify relevant HR users by default",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_notif",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_send_in_app",
+   "fieldtype": "Check",
+   "label": "Use ERPNext in-app notification by default",
+   "default": "1"
+  },
+  {
+   "fieldname": "default_send_email",
+   "fieldtype": "Check",
+   "label": "Use email notification by default",
+   "default": "0"
+  },
+  {
+   "fieldname": "other_section",
+   "fieldtype": "Section Break",
+   "label": "Other Settings"
+  },
+  {
+   "fieldname": "large_import_threshold",
+   "fieldtype": "Int",
+   "label": "Background Import Threshold (rows)",
+   "default": "200"
+  },
+  {
+   "fieldname": "column_break_other",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "enable_backdated_transfers",
+   "fieldtype": "Check",
+   "label": "Allow Backdated Branch Transfers (Future Option)",
+   "default": "0",
+   "read_only": 1,
+   "description": "Backdated transfer recalculation is deferred; backdated transfers are currently skipped and logged for HR review."
+  },
+  {
+   "fieldname": "permissions_section",
+   "fieldtype": "Section Break",
+   "label": "Role Permissions"
+  },
+  {
+   "fieldname": "role_permissions",
+   "fieldtype": "Table",
+   "label": "Permissions by Role",
+   "options": "Holiday Management Role Permission"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Holiday Management",
+ "name": "Holiday Management Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "share": 0,
+   "select": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "report": 0,
+   "export": 0,
+   "print": 0,
+   "share": 0,
+   "select": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

@@ -1,0 +1,24 @@
+{
+ "app": "holiday_management",
+ "creation": "2026-12-23 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 15,
+ "label": "Holiday Management",
+ "link": "/app/hm-dashboard",
+ "link_type": "External",
+ "logo_url": "/assets/holiday_management/images/holiday-management-logo.svg",
+ "modified": "2026-12-24 04:32:00.000000",
+ "modified_by": "Administrator",
+ "name": "Holiday Management",
+ "owner": "Administrator",
+ "restrict_removal": 0,
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "HR Manager" },
+  { "role": "HR User" }
+ ],
+ "standard": 1
+}

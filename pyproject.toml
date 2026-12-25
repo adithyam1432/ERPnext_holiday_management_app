@@ -1,0 +1,26 @@
+[project]
+name = "holiday_management"
+authors = [
+    { name = "Holiday Management Team", email = "hr-admin@example.com" },
+]
+description = "Enterprise Holiday Management custom app for ERPNext v16"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "openpyxl>=3.1.0",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"

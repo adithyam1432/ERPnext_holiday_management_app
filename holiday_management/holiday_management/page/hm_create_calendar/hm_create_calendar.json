@@ -1,0 +1,22 @@
+{
+ "creation": "2026-12-23 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "calendar-plus",
+ "idx": 0,
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Holiday Management",
+ "name": "hm-create-calendar",
+ "owner": "Administrator",
+ "page_name": "hm-create-calendar",
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "HR Manager" },
+  { "role": "HR User" }
+ ],
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Create Holiday Calendar"
+}

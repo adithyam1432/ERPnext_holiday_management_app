@@ -1,0 +1,5 @@
+[pre_model_sync]
+# Patches executed before doctypes are synced
+
+[post_model_sync]
+holiday_management.patches.v1_0.ensure_setup

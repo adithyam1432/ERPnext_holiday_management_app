@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:import_batch_id",
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Tracks Excel import batches, validation results, and prevents duplicate imports.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "import_batch_id",
+  "file_name",
+  "file_hash",
+  "calendar",
+  "column_break_il1",
+  "status",
+  "total_rows",
+  "valid_rows",
+  "invalid_rows",
+  "imported_by",
+  "imported_on",
+  "details_section",
+  "payload_json",
+  "error_report_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "import_batch_id",
+   "fieldtype": "Data",
+   "label": "Import Batch ID",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_name",
+   "fieldtype": "Data",
+   "label": "File Name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_hash",
+   "fieldtype": "Data",
+   "label": "File Hash",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "calendar",
+   "fieldtype": "Link",
+   "label": "Created Calendar",
+   "options": "Holiday Management Calendar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_il1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Validated\nQueued\nImported\nFailed",
+   "default": "Validated",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_rows",
+   "fieldtype": "Int",
+   "label": "Total Rows",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "valid_rows",
+   "fieldtype": "Int",
+   "label": "Valid Rows",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "invalid_rows",
+   "fieldtype": "Int",
+   "label": "Invalid Rows",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "imported_by",
+   "fieldtype": "Link",
+   "label": "Imported By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "imported_on",
+   "fieldtype": "Datetime",
+   "label": "Imported On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Validation Details"
+  },
+  {
+   "fieldname": "payload_json",
+   "fieldtype": "Long Text",
+   "label": "Validated Payload",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "error_report_json",
+   "fieldtype": "Long Text",
+   "label": "Error Report JSON",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-23 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Holiday Management",
+ "name": "Holiday Import Log",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 0,
+   "print": 1,
+   "share": 0,
+   "select": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "file_name",
+ "track_changes": 0
+}
